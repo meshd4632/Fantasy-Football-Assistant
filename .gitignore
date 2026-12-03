@@ -1,0 +1,4 @@
+﻿.venv/
+__pycache__/
+player_weekly_stats.csv
+*.db

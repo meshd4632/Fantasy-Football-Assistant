@@ -1,0 +1,26 @@
+import os
+import nflreadpy as nfl
+import pandas as pd
+
+# Pull only the current season for weekly updates.
+# For a one-time historical backfill, use: seasons = list(range(2005, 2027))
+seasons = list(range(2000, 2026))
+FILENAME = "player_weekly_stats.csv"
+
+def main():
+    print(f"Fetching weekly NFL player stats for {seasons} using nflreadpy...")
+
+    stats_df = nfl.load_player_stats(seasons, summary_level="week").to_pandas()
+
+    # If the CSV already exists, replace only the seasons we just fetched
+    if os.path.exists(FILENAME):
+        existing = pd.read_csv(FILENAME)
+        if "season" in existing.columns:
+            existing = existing[~existing["season"].isin(seasons)]
+            stats_df = pd.concat([existing, stats_df], ignore_index=True)
+
+    stats_df.to_csv(FILENAME, index=False)
+    print(f"Success! Saved {len(stats_df)} weekly player rows to '{FILENAME}'.")
+
+if __name__ == "__main__":
+    main()

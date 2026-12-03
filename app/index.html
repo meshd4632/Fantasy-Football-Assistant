@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Football Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><span class="logo">🏈 Fantasy Football Assistant</span><span id="leagueBadge" class="badge"></span></header>
+<main id="app"></main>
+<footer class="bottom">
+  <div class="marquee"><div id="marqueeTrack" class="track"></div></div>
+  <nav class="ticker">
+    <button id="prev" title="Previous page (←)">‹</button>
+    <div id="tabs"></div>
+    <button id="next" title="Next page (→)">›</button>
+  </nav>
+</footer>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
+<script src="data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script src="js/roster.js"></script>
+<script src="js/database.js"></script>
+<script src="js/draft.js"></script>
+<script src="js/matchup.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/trade.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

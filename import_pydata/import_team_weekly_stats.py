@@ -5,7 +5,8 @@ import pandas as pd
 # Pull only the current season for weekly updates.
 # For a one-time historical backfill, use: seasons_to_pull = list(range(2000, 2027))
 seasons = list(range(2000, 2026))
-FILENAME = "team_weekly_stats.csv"
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_files")
+FILENAME = os.path.join(DATA_DIR, "team_weekly_stats.csv")
 
 def main():
     print(f"Fetching weekly NFL team stats for {seasons} using nflreadpy...")

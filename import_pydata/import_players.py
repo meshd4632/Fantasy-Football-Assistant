@@ -1,4 +1,7 @@
+import os
 import nflreadpy as nfl
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_files")
 
 def main():
     print("Fetching 2026 NFL rosters using nflreadpy...")
@@ -9,7 +12,7 @@ def main():
     
     # 2. Export the data to a CSV file
     # We convert it back to pandas first for standard CSV exporting
-    filename = "player_bios.csv"
+    filename = os.path.join(DATA_DIR, "player_bios.csv")
     rosters_df.to_pandas().to_csv(filename, index=False)
     
     print(f"Success! 2026 roster records have been saved to '{filename}'.")

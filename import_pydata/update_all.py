@@ -3,7 +3,8 @@ import os
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SCRIPTS_DIR)
 SCRIPTS = [
     "import_players.py",
     "import_player_season_stats.py",
@@ -17,9 +18,9 @@ SCRIPTS = [
 def main():
     print("Starting all imports in parallel...")
     procs = [
-        (name, subprocess.Popen([sys.executable, os.path.join(ROOT, name)], cwd=ROOT))
+        (name, subprocess.Popen([sys.executable, os.path.join(SCRIPTS_DIR, name)], cwd=ROOT))
         for name in SCRIPTS
-        if os.path.exists(os.path.join(ROOT, name))
+        if os.path.exists(os.path.join(SCRIPTS_DIR, name))
     ]
     failed = []
     for name, p in procs:

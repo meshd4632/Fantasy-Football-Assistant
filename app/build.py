@@ -7,7 +7,7 @@ from datetime import date
 from model import compute_model, compute_opp_mults
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSV = os.path.dirname(HERE)  # CSV files live in the parent folder
+CSV = os.path.join(os.path.dirname(HERE), 'data_files')  # CSV files live in data_files/
 FANTASY_POS = {'QB', 'RB', 'WR', 'TE', 'K'}
 
 def n(v):

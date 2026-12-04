@@ -1,8 +1,10 @@
 """Fetches the 2026 NFL season schedule using nflreadpy into nfl_schedule_2026.csv."""
+import os
 import nflreadpy as nfl
 
 SEASONS = [2026]
-FILENAME = "nfl_schedule_2026.csv"
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_files")
+FILENAME = os.path.join(DATA_DIR, "nfl_schedule_2026.csv")
 
 def main():
     print(f"Fetching NFL schedule for {SEASONS} using nflreadpy...")

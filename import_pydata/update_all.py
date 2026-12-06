@@ -3,16 +3,14 @@ import os
 import subprocess
 import sys
 
-SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(SCRIPTS_DIR)
 SCRIPTS = [
-    "import_players.py",
-    "import_player_season_stats.py",
-    "import_player_weekly_stats.py",
-    "import_team_season_stats.py",
-    "import_team_weekly_stats.py",
-    "import_schedule.py",
-    "import_injury_reports.py",
+    "import_pydata/import_injury_reports.py",
+    "import_pydata/import_player_season_stats.py",
+    "import_pydata/import_player_weekly_stats.py",
+    "import_pydata/import_players.py",
+    "import_pydata/import_schedule.py",
+    "import_pydata/import_team_season_stats.py",
+    "import_pydata/import_team_weekly_stats.py"
 ]
 
 def main():

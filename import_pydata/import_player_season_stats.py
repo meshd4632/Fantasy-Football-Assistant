@@ -18,7 +18,7 @@ def main():
     if os.path.exists(FILENAME):
         existing = pd.read_csv(FILENAME)
         if "season" in existing.columns:
-            existing = existing[~existing["season"].isin(season)]
+            existing = existing[~existing["season"].isin([season] if isinstance(season, int) else season)]
             stats_df = pd.concat([existing, stats_df], ignore_index=True)
 
     stats_df.to_csv(FILENAME, index=False)

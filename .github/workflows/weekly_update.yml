@@ -22,7 +22,7 @@ jobs:
         run: pip install nflreadpy pandas pyarrow
 
       - name: Run weekly imports and rebuild data.js
-        run: python update_all.py
+        run: python import_pydata/update_all.py
 
       - name: Commit and push updated data
         run: |
